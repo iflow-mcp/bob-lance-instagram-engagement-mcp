@@ -1,11 +1,11 @@
 {
-  "name": "instagram-engagement-mcp",
+  "name": "@iflow-mcp/bob-lance-instagram-engagement-mcp",
   "version": "0.1.0",
   "description": "Instagram Engagement Analysis MCP Server for analyzing engagement metrics and identifying leads",
   "main": "build/index.js",
   "type": "module",
   "bin": {
-    "instagram-engagement-mcp": "build/index.js"
+    "iflow-mcp_bob-lance-instagram-engagement-mcp": "build/index.js"
   },
   "scripts": {
     "build": "tsc && node -e \"require('fs').chmodSync('build/index.js', '755')\"",

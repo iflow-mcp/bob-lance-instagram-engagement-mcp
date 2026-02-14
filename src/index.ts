@@ -17,9 +17,10 @@ dotenv.config();
 // Instagram API credentials
 const INSTAGRAM_USERNAME = process.env.INSTAGRAM_USERNAME;
 const INSTAGRAM_PASSWORD = process.env.INSTAGRAM_PASSWORD;
+const TEST_MODE = process.env.TEST_MODE === 'true';
 
-// Validate required environment variables
-if (!INSTAGRAM_USERNAME || !INSTAGRAM_PASSWORD) {
+// Validate required environment variables (unless in test mode)
+if (!TEST_MODE && (!INSTAGRAM_USERNAME || !INSTAGRAM_PASSWORD)) {
   console.error('[Error] Missing required environment variables: INSTAGRAM_USERNAME and INSTAGRAM_PASSWORD');
   process.exit(1);
 }
@@ -105,13 +106,20 @@ class InstagramEngagementServer {
 
   private async loginToInstagram(): Promise<boolean> {
     if (this.isLoggedIn) return true;
-    
+
+    // Skip actual login in test mode
+    if (TEST_MODE) {
+      console.error('[Auth] Test mode enabled - skipping actual Instagram login');
+      this.isLoggedIn = true;
+      return true;
+    }
+
     // Add retry logic or more robust error handling if needed
     try {
       console.error('[Auth] Attempting to log in to Instagram...');
       this.ig.state.generateDevice(INSTAGRAM_USERNAME!);
       // Optional: Add proxy support if needed
-      // this.ig.state.proxyUrl = process.env.IG_PROXY; 
+      // this.ig.state.proxyUrl = process.env.IG_PROXY;
       await this.ig.account.login(INSTAGRAM_USERNAME!, INSTAGRAM_PASSWORD!);
       this.isLoggedIn = true;
       console.error('[Auth] Successfully logged in to Instagram');
